@@ -131,7 +131,7 @@ async function handleDeleteProduct(event, productId) {
   }
 }
 /* ***********************************
-           Update User
+       Update User Role & Status
 *********************************** */
 async function handleUpdateUser(event) {
   event.preventDefault();
@@ -160,8 +160,17 @@ async function handleUpdateUser(event) {
     responseIsNotOk(response, data);
     if (data.type === "success") {
       form.querySelectorAll(".error").forEach((el) => (el.textContent = ""));
+      const { userId, role, status } = Object.fromEntries(formData);
+      updateRoleBadge(userId, role);
+      updateStatusBadge(userId, status);
+      updateEditTrigger(userId, role, status);
       showToast(data.message, data.type);
-      window.location.href = data.redirect;
+      const modelDialog = document.getElementById("userModel");
+      if (modelDialog) {
+        modelDialog.classList.add("hidden");
+        modelDialog.classList.remove("flex");
+        document.body.style.overflow = "";
+      }
     }
   } catch (error) {
     console.error("Update user error:", error);
@@ -202,8 +211,16 @@ async function handleUpdateOrder(event) {
     responseIsNotOk(response, data);
     if (data.type === "success") {
       form.querySelectorAll(".error").forEach((el) => (el.textContent = ""));
+      const { orderId, status } = Object.fromEntries(formData);
+      updateOrderBadge(orderId, status);
+      updateOrderEditTrigger(orderId, status);
       showToast(data.message, data.type);
-      window.location.href = data.redirect;
+      const modelDialog = document.getElementById("orderStatusModel");
+      if (modelDialog) {
+        modelDialog.classList.add("hidden");
+        modelDialog.classList.remove("flex");
+        document.body.style.overflow = "";
+      }
     }
   } catch (error) {
     console.error("Update order status error:", error);

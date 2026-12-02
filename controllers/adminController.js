@@ -500,9 +500,9 @@ const getManageUsers = async (req, res, next) => {
   }
 };
 /* ***********************************
-Website PUT Admin Edit User Controller
+Website PUT Admin Edit User Role & Status Controller
 *********************************** */
-const putEditUser = [
+const putEditUserStatus = [
   check("role")
     .trim()
     .notEmpty()
@@ -543,7 +543,6 @@ const putEditUser = [
       return res.status(200).json({
         type: "success",
         message: "User Updated!",
-        redirect: "/admin/manage-users",
       });
     } catch (error) {
       console.error("Edit User error:", error);
@@ -552,9 +551,9 @@ const putEditUser = [
   },
 ];
 /* ***********************************
-Website PUT Admin Edit Order Controller
+Website PUT Admin Edit Order Status Controller
 *********************************** */
-const putEditOder = [
+const putEditOderStatus = [
   check("status")
     .trim()
     .notEmpty()
@@ -596,7 +595,6 @@ const putEditOder = [
       return res.status(200).json({
         type: "success",
         message: "Order Status Updated!",
-        redirect: "/admin/manage-orders",
       });
     } catch (error) {
       console.error("Edit Order error:", error);
@@ -617,6 +615,6 @@ module.exports = {
   deleteProduct,
   getManageOrders,
   getManageUsers,
-  putEditUser,
-  putEditOder,
+  putEditUserStatus,
+  putEditOderStatus,
 };

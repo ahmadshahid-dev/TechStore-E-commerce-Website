@@ -109,9 +109,11 @@ async function handle2FactorOTP(event) {
   event.preventDefault();
   const form = event.target;
   const submitBtn = form.querySelector("button[type='submit']");
+  const loginTrigger = document.getElementById("loginTrigger");
   const formData = new FormData(form);
-  if (submitBtn) {
+  if (submitBtn && loginTrigger) {
     loadingSet(submitBtn, "Verifying...");
+    loadingSet(loginTrigger, "Logging in...");
   }
   try {
     const response = await fetch("/auth/2Factor-OTP", {
@@ -132,21 +134,24 @@ async function handle2FactorOTP(event) {
     responseIsNotOk(response, data);
     if (data.type === "success") {
       form.querySelector("#error-OTPCode").textContent = "";
+      showToast(data.message, data.type);
       const modelDialog = document.getElementById("2fOTPModel");
       if (modelDialog) {
         modelDialog.classList.add("hidden");
         modelDialog.classList.remove("flex");
         document.body.style.overflow = "";
       }
-      showToast(data.message, data.type);
       window.location.href = data.redirect;
     }
   } catch (error) {
     console.error("2 Factor OTP error:", error);
     showToast(error.message || "Something went wrong!");
   } finally {
-    if (submitBtn) {
+    if (submitBtn && loginTrigger) {
       loadingReset(submitBtn, "Verify OTP");
+      setTimeout(() => {
+        loadingReset(loginTrigger, "Sign In");
+      }, 1000);
     }
   }
 }

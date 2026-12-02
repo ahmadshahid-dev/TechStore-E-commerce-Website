@@ -212,20 +212,19 @@
                   </span>
                 </td>
                 <!-- Role Badge -->
+                <%
+                const base = 'text-[0.6875rem] font-inter font-bold border rounded-full py-1 px-2.5';
+                const roleStyles = {
+                admin: 'bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800',
+                staff: 'bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800',
+                customer: 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-transparent'
+                };
+                const role = roleStyles[user.role] ? user.role : 'customer';
+               %>
                 <td class="py-4 px-4">
-                  <% if (user.role ==='admin') { %>
-                  <span class="bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 text-[0.6875rem] font-inter font-bold border border-purple-200 dark:border-purple-800 rounded-full py-1 px-2.5">
-                    Admin
+                  <span class="<%= base %> <%= roleStyles[role] %>" data-role="<%= user._id %>">
+                    <%= role.charAt(0).toUpperCase() + role.slice(1) %>
                   </span>
-                  <% } else if (user.role ==='staff') { %>
-                  <span class="bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-[0.6875rem] font-inter font-bold border border-blue-200 dark:border-blue-800 rounded-full py-1 px-2.5">
-                    Staff
-                  </span>
-                  <% } else { %>
-                  <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[0.6875rem] font-inter font-bold rounded-full py-1 px-2.5">
-                    Customer
-                  </span>
-                  <% } %>
                 </td>
                 <!-- Orders Placed Count -->
                 <td class="py-4 px-4">
@@ -237,18 +236,18 @@
                   </span>
                 </td>
                 <!-- Status Pill -->
+                <%
+                const statusStyles = {
+                  Active: 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800',
+                  Block: 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-800'
+                };
+                const status = user.status === 'Block' ? 'Block' : 'Active';
+                %>
                 <td class="py-4 px-4">
-                  <% if (user.status==='Block' ) { %>
-                  <span class="bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 inline-flex items-center gap-1.5 border border-rose-300 dark:border-rose-800 rounded-full py-1 px-2.5">
+                  <span data-status="<%= user._id %>" class="inline-flex items-center gap-1.5 border rounded-full py-1 px-2.5 <%= statusStyles[status] %>">
                     <span class="bg-current h-1.5 w-1.5 rounded-full"></span>
-                    <span class="text-xs font-inter font-semibold">Block</span>
+                    <span data-status-text class="text-xs font-inter font-semibold"><%= status %></span>
                   </span>
-                  <% } else { %>
-                  <span class="bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 inline-flex items-center gap-1.5 border border-emerald-300 dark:border-emerald-800 rounded-full py-1 px-2.5">
-                    <span class="bg-current h-1.5 w-1.5 rounded-full"></span>
-                    <span class="text-xs font-inter font-semibold">Active</span>
-                  </span>
-                  <% } %>
                 </td>
                 <!-- Actions -->
                 <td class="py-4 px-4 sm:px-6 text-right">
@@ -343,7 +342,7 @@
             <label class="text-slate-600 dark:text-slate-300 text-[0.6875rem] font-inter font-bold uppercase tracking-wider block" for="status">Account Status</label>
             <select class="bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 w-full text-xs font-montserrat font-medium border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring focus:ring-orange-500 rounded-xl cursor-pointer py-2.5 px-3.5" id="status" name="status" required>
               <option value="Active">Active (Permitted)</option>
-              <option value="Block">Blocked (Restricted Login)</option>
+              <option value="Block">Block (Restricted Login)</option>
             </select>
             <p class="error text-red-500 text-[0.6875rem] font-inter font-medium" id="error-status"></p>
           </div>

@@ -453,7 +453,7 @@ const updatingItemPricing = (cartItems, cartUpdatedItem) => {
   cartItems.forEach((item) => {
     itemsSubTotal += item.currentPrice * item.quantity;
     itemsTotalSavings +=
-      item.quantity * (item.originalPrice - item.currentPrice);
+      Math.max(0, item.originalPrice - item.currentPrice) * item.quantity;
   });
   const itemsGrandTotal = itemsSubTotal + shipping;
   itemsSubTotalTxt.textContent = itemsSubTotal.toLocaleString();
@@ -740,7 +740,7 @@ categoryChips.forEach((chip) => {
     event.preventDefault();
     const category = chip.getAttribute("data-category") || "All";
     categoryChips.forEach((chip) => {
-      if (window.location.href === "http://localhost:3000/shop") {
+      if (window.location.pathname === "/shop") {
         chip.className =
           "category-chip bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 text-xs font-montserrat font-semibold whitespace-nowrap cursor-pointer border border-slate-200 dark:border-slate-800 rounded-xl py-2 px-4 hover:bg-slate-100 dark:hover:bg-slate-800 hover:transition hover:ease-out hover:duration-[250ms]";
       } else {
@@ -749,7 +749,7 @@ categoryChips.forEach((chip) => {
       }
     });
     chip.className =
-      "category-chip active-chip bg-orange-600 text-white text-xs font-montserrat font-bold whitespace-nowrap cursor-pointer rounded-xl shadow-sm shadow-orange-600/25 py-2 px-4 hover:transition ease-out duration-[250ms]";
+      "category-chip active-chip bg-orange-600 text-white text-xs font-montserrat font-bold whitespace-nowrap cursor-pointer rounded-xl shadow-sm shadow-orange-600/25 py-2 px-4 hover:transition hover:ease-out hover:duration-[250ms]";
     filterCategory(category);
   });
 });
@@ -831,8 +831,8 @@ function resetCategoryChips() {
   categoryChips.forEach((chip) => {
     const isAll = chip.dataset.category === "All";
     chip.className = isAll
-      ? "category-chip active-chip bg-orange-600 text-white text-xs font-montserrat font-bold whitespace-nowrap cursor-pointer rounded-xl shadow-sm shadow-orange-600/25 py-2 px-4 hover:transition ease-out duration-[250ms]"
-      : window.location.href === "http://localhost:3000/shop"
+      ? "category-chip active-chip bg-orange-600 text-white text-xs font-montserrat font-bold whitespace-nowrap cursor-pointer rounded-xl shadow-sm shadow-orange-600/25 py-2 px-4 hover:transition hover:ease-out hover:duration-[250ms]"
+      : window.location.pathname === "/shop"
         ? "category-chip bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 text-xs font-montserrat font-semibold whitespace-nowrap cursor-pointer border border-slate-200 dark:border-slate-800 rounded-xl py-2 px-4 hover:bg-slate-100 dark:hover:bg-slate-800 hover:transition hover:ease-out hover:duration-[250ms]"
         : "category-chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-montserrat font-semibold whitespace-nowrap cursor-pointer rounded-xl py-2 px-4 hover:bg-slate-200 dark:hover:bg-slate-700 hover:transition hover:ease-out hover:duration-[250ms]";
   });
@@ -1043,11 +1043,16 @@ orderStatusChips.forEach((chip) => {
     event.preventDefault();
     const status = chip.getAttribute("data-status") || "All";
     orderStatusChips.forEach((chip) => {
-      chip.className =
-        "orderStatus-chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-montserrat font-semibold whitespace-nowrap cursor-pointer rounded-xl py-2 px-4 hover:bg-slate-200 dark:hover:bg-slate-700 hover:transition hover:ease-out hover:duration-[250ms]";
+      if (window.location.pathname === "/admin/manage-orders") {
+        chip.className =
+          "orderStatus-chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-montserrat font-semibold whitespace-nowrap cursor-pointer rounded-xl py-2 px-4 hover:bg-slate-200 dark:hover:bg-slate-700 hover:transition hover:ease-out hover:duration-[250ms]";
+      } else {
+        chip.className =
+          "orderStatus-chip bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 text-xs font-montserrat font-semibold border border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer whitespace-nowrap py-2 px-4 hover:bg-slate-100 dark:hover:bg-slate-800 hover:transition hover:ease-out hover:duration-[250ms]";
+      }
     });
     chip.className =
-      "orderStatus-chip active-chip bg-orange-600 text-white text-xs font-montserrat font-bold whitespace-nowrap cursor-pointer rounded-xl shadow-sm shadow-orange-600/25 py-2 px-4 hover:transition ease-out duration-[250ms]";
+      "orderStatus-chip active-chip bg-orange-600 text-white text-xs font-montserrat font-bold whitespace-nowrap cursor-pointer rounded-xl shadow-sm shadow-orange-600/25 py-2 px-4 hover:transition hover:ease-out hover:duration-[250ms]";
     filterOrderStatus(status);
   });
 });
@@ -1096,7 +1101,9 @@ function resetStatusChips() {
     const isAll = chip.dataset.status === "All";
     chip.className = isAll
       ? "orderStatus-chip active-chip bg-orange-600 text-white text-xs font-montserrat font-bold whitespace-nowrap rounded-xl cursor-pointer shadow-md shadow-orange-600/20 py-2 px-4 hover:transition hover:ease-out hover:duration-[250ms]"
-      : "orderStatus-chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-montserrat font-semibold whitespace-nowrap cursor-pointer rounded-xl py-2 px-4 hover:bg-slate-200 dark:hover:bg-slate-700 hover:transition hover:ease-out hover:duration-[250ms]";
+      : window.location.pathname === "/admin/manage-orders"
+        ? "orderStatus-chip bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-montserrat font-semibold whitespace-nowrap cursor-pointer rounded-xl py-2 px-4 hover:bg-slate-200 dark:hover:bg-slate-700 hover:transition hover:ease-out hover:duration-[250ms]"
+        : "orderStatus-chip bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 text-xs font-montserrat font-semibold border border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer whitespace-nowrap py-2 px-4 hover:bg-slate-100 dark:hover:bg-slate-800 hover:transition hover:ease-out hover:duration-[250ms]";
   });
   filterOrderStatus("All");
 }
@@ -1126,6 +1133,87 @@ deleteConfirmInput?.addEventListener("input", (e) => {
     confirmDeleteBtn.classList.remove("cursor-pointer", "hover:bg-rose-700");
   }
 });
+/* ***********************************
+          Badge Styles
+*********************************** */
+const BADGE_BASE =
+  "text-[0.6875rem] font-inter font-bold border rounded-full py-1 px-2.5";
+const ROLE_STYLES = {
+  admin:
+    "bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800",
+  staff:
+    "bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800",
+  user: "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-transparent",
+};
+const ROLE_LABELS = { admin: "Admin", staff: "Staff", user: "Customer" };
+const STATUS_BASE =
+  "inline-flex items-center gap-1.5 border rounded-full py-1 px-2.5";
+const STATUS_STYLES = {
+  Active:
+    "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800",
+  Block:
+    "bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-800",
+};
+const ORDER_BADGE_BASE =
+  "text-xs font-inter font-semibold inline-flex items-center gap-1.5 border rounded-full py-1 px-2.5";
+const ORDER_STATUS_STYLES = {
+  Pending:
+    "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-800",
+  Confirmed:
+    "bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border-blue-300 dark:border-blue-800",
+  Processing:
+    "bg-purple-100 dark:bg-purple-950/70 text-purple-800 dark:text-purple-300 border-purple-300 dark:border-purple-800",
+  Shipped:
+    "bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 border-indigo-300 dark:border-indigo-800",
+  Delivered:
+    "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800",
+  Cancelled:
+    "bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-800",
+};
+/* ***********************************
+          Update Role Badge
+*********************************** */
+function updateRoleBadge(userId, role) {
+  const badge = document.querySelector(`[data-role="${userId}"]`);
+  if (!badge || !ROLE_STYLES[role]) return;
+  badge.textContent = ROLE_LABELS[role];
+  badge.className = `${BADGE_BASE} ${ROLE_STYLES[role]}`;
+}
+/* ***********************************
+          Update Status Badge
+*********************************** */
+function updateStatusBadge(userId, status) {
+  const badge = document.querySelector(`[data-status="${userId}"]`);
+  if (!badge || !STATUS_STYLES[status]) return;
+  badge.className = `${STATUS_BASE} ${STATUS_STYLES[status]}`;
+  badge.querySelector("[data-status-text]").textContent = status;
+}
+/* ***********************************
+          Update Edit Trigger
+*********************************** */
+function updateEditTrigger(userId, role, status) {
+  document.querySelectorAll(`[data-user-id="${userId}"]`).forEach((btn) => {
+    btn.dataset.role = role;
+    btn.dataset.status = status;
+  });
+}
+/* ***********************************
+          Update Order Badge
+*********************************** */
+function updateOrderBadge(orderId, status) {
+  const badge = document.querySelector(`[data-order-badge="${orderId}"]`);
+  if (!badge || !ORDER_STATUS_STYLES[status]) return;
+  badge.className = `${ORDER_BADGE_BASE} ${ORDER_STATUS_STYLES[status]}`;
+  badge.querySelector("[data-order-status-text]").textContent = status;
+}
+/* ***********************************
+       Update Order Edit Trigger
+*********************************** */
+function updateOrderEditTrigger(orderId, status) {
+  document.querySelectorAll(`[data-order-id="${orderId}"]`).forEach((btn) => {
+    btn.dataset.status = status;
+  });
+}
 /* ***********************************
           Buttons Loading Set
 *********************************** */
@@ -1195,43 +1283,46 @@ const ORDER_STEPS = [
   ["Delivered", "🏡"],
 ];
 function orderTimeline(order) {
-const timeline = document.getElementById("orderTimeline");
-if (!timeline) return;
-const history = order.statusHistory || [];
-const dates = { pending: order.createdAt };
-history.forEach((h) => (dates[h.status.toLowerCase()] = h.changedAt));
-const current = (
-  history.at(-1)?.status ||
-  order.status ||
-  "Pending"
-).toLowerCase();
-const list = current === "cancelled" ? [
-  ...ORDER_STEPS.filter(([name]) => dates[name.toLowerCase()]),
-  ["Cancelled", "❌"],
-]
-: ORDER_STEPS;
-const currentIndex = list.findIndex(
-  ([name]) => name.toLowerCase() === current,
-);
-timeline.innerHTML = list.map(([name, icon], i) => {
-  const key = name.toLowerCase();
-  const upcoming = i > currentIndex;
-  let circle = "bg-emerald-600 text-white";
-  if (key === "cancelled") circle = "bg-red-600 text-white";
-  else if (upcoming) circle = "bg-slate-200 dark:bg-slate-800";
-  else if (i === currentIndex && key !== "delivered")
-    circle = "bg-orange-600 text-white animate-pulse";
-  let text = upcoming ? "Waiting" : "";
-  if (!upcoming && dates[key]) {
-    text = new Date(dates[key]).toLocaleString("en-US", {
-      timeZone: "Asia/Karachi",
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  }
-  return `
+  const timeline = document.getElementById("orderTimeline");
+  if (!timeline) return;
+  const history = order.statusHistory || [];
+  const dates = { pending: order.createdAt };
+  history.forEach((h) => (dates[h.status.toLowerCase()] = h.changedAt));
+  const current = (
+    history.at(-1)?.status ||
+    order.status ||
+    "Pending"
+  ).toLowerCase();
+  const list =
+    current === "cancelled"
+      ? [
+          ...ORDER_STEPS.filter(([name]) => dates[name.toLowerCase()]),
+          ["Cancelled", "❌"],
+        ]
+      : ORDER_STEPS;
+  const currentIndex = list.findIndex(
+    ([name]) => name.toLowerCase() === current,
+  );
+  timeline.innerHTML = list
+    .map(([name, icon], i) => {
+      const key = name.toLowerCase();
+      const upcoming = i > currentIndex;
+      let circle = "bg-emerald-600 text-white";
+      if (key === "cancelled") circle = "bg-red-600 text-white";
+      else if (upcoming) circle = "bg-slate-200 dark:bg-slate-800";
+      else if (i === currentIndex && key !== "delivered")
+        circle = "bg-orange-600 text-white animate-pulse";
+      let text = upcoming ? "Waiting" : "";
+      if (!upcoming && dates[key]) {
+        text = new Date(dates[key]).toLocaleString("en-US", {
+          timeZone: "Asia/Karachi",
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
+      return `
     <div class="flex sm:flex-1 sm:flex-col items-center gap-3.5 text-left sm:text-center ${upcoming ? "opacity-50" : ""}">
       <div class="h-10 w-10 shrink-0 flex items-center justify-center rounded-full shadow-md ${circle}">
         ${icon}
@@ -1241,5 +1332,6 @@ timeline.innerHTML = list.map(([name, icon], i) => {
         <span class="text-slate-400 text-xs font-inter">${text}</span>
       </div>
     </div>`;
-}).join("");
+    })
+    .join("");
 }

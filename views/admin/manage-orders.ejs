@@ -234,18 +234,21 @@
                   </span>
                 </td>
                 <!-- Status Badge -->
-                <td class="py-4 px-4">
-                  <% 
-                  let badgeClass = 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-800';
-                  if (order.orderStatus === 'Confirmed') badgeClass = 'bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border-blue-300 dark:border-blue-800';
-                  if (order.orderStatus === 'Processing') badgeClass = 'bg-purple-100 dark:bg-purple-950/70 text-purple-800 dark:text-purple-300 border-purple-300 dark:border-purple-800';
-                  if (order.orderStatus === 'Shipped') badgeClass = 'bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 border-indigo-300 dark:border-indigo-800';
-                  if (order.orderStatus === 'Delivered') badgeClass = 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800';
-                  if (order.orderStatus === 'Cancelled') badgeClass = 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-800';
+                <%
+                  const orderStatusStyles = {
+                  Pending: 'bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-800',
+                  Confirmed: 'bg-blue-100 dark:bg-blue-950/70 text-blue-800 dark:text-blue-300 border-blue-300 dark:border-blue-800',
+                  Processing: 'bg-purple-100 dark:bg-purple-950/70 text-purple-800 dark:text-purple-300 border-purple-300 dark:border-purple-800',
+                  Shipped: 'bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 border-indigo-300 dark:border-indigo-800',
+                  Delivered: 'bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800',
+                  Cancelled: 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-800'
+                };
+                const orderStatus = orderStatusStyles[order.orderStatus] ? order.orderStatus : 'Pending';
                 %>
-                  <span class="text-xs font-inter font-semibold inline-flex items-center gap-1.5 border rounded-full py-1 px-2.5 <%= badgeClass %>">
+                <td class="py-4 px-4">
+                  <span class="text-xs font-inter font-semibold inline-flex items-center gap-1.5 border rounded-full py-1 px-2.5 <%= orderStatusStyles[orderStatus] %>" data-order-badge="<%= order._id %>">
                     <span class="bg-current h-1.5 w-1.5 rounded-full"></span>
-                    <%= order.orderStatus %>
+                    <span data-order-status-text><%= orderStatus %></span>
                   </span>
                 </td>
                 <!-- Action -->
